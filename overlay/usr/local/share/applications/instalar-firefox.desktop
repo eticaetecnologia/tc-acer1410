@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar Firefox
+Comment=Baixa e instala o navegador (precisa de internet)
+Exec=instalar-firefox
+Terminal=false
+Categories=Network;
+Icon=firefox

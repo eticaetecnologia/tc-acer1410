@@ -1,0 +1,8 @@
+#!/bin/sh
+# Baixa e instala o Firefox oficial (só na primeira vez; precisa de internet).
+if ! ping -c1 -W3 1.1.1.1 >/dev/null 2>&1; then
+  yad --title="Instalar Firefox" --center --button="OK:0" \
+      --text="Sem internet.\nConecte ao Wi-Fi pelo ícone de rede (perto do relógio) e tente de novo."
+  exit 1
+fi
+exec aterm -T "Instalando Firefox - aguarde" -e firefox_getLatest.sh

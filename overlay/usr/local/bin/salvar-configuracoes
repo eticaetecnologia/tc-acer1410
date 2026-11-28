@@ -1,0 +1,8 @@
+#!/bin/sh
+# Grava seus arquivos pessoais e configurações (pasta pessoal) no disco.
+if filetool.sh -b >/tmp/salvar.log 2>&1; then
+  MSG="Arquivos e configurações salvos."
+else
+  MSG="Não consegui salvar. Detalhes em /tmp/salvar.log"
+fi
+yad --title="Salvar" --center --button="OK:0" --text="$MSG"

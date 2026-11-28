@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Diagnóstico de hardware
+Comment=Gera um arquivo com informações do notebook
+Exec=diagnostico
+Terminal=false
+Categories=System;
+Icon=utilities-system-monitor

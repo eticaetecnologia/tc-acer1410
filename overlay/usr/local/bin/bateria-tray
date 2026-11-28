@@ -1,0 +1,34 @@
+#!/bin/sh
+# Ícone de bateria na bandeja. Lê o estado a cada 60 s; entre leituras não usa CPU.
+BAT=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n1)
+[ -n "$BAT" ] || exit 0
+
+PIPE=/tmp/bateria-tray.pipe
+rm -f "$PIPE"; mkfifo "$PIPE"
+exec 3<>"$PIPE"
+yad --notification --listen --image=gtk-info --text="Bateria" <&3 &
+YPID=$!
+AVISADO=0
+
+while kill -0 "$YPID" 2>/dev/null; do
+  cap=$(cat "$BAT/capacity" 2>/dev/null)
+  st=$(cat "$BAT/status" 2>/dev/null)
+  case $st in
+    Charging) t="carregando" ;;
+    Discharging) t="descarregando" ;;
+    Full) t="completa" ;;
+    *) t="$st" ;;
+  esac
+  icon=gtk-info
+  if [ "$st" = Discharging ] && [ "${cap:-100}" -le 20 ]; then icon=gtk-dialog-warning; fi
+  echo "icon:$icon" >&3
+  echo "tooltip:Bateria: ${cap}% ($t)" >&3
+
+  if [ "$st" = Discharging ] && [ "${cap:-100}" -le 10 ] && [ "$AVISADO" = 0 ]; then
+    yad --title="Bateria fraca" --image=gtk-dialog-warning --center --timeout=30 \
+        --text="Bateria em ${cap}%.\nConecte o carregador." --button="OK:0" &
+    AVISADO=1
+  fi
+  [ "$st" = Discharging ] || AVISADO=0
+  sleep 60
+done

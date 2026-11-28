@@ -1,0 +1,22 @@
+#!/bin/sh
+# Gera ~/diagnostico-acer1410.txt com dados do hardware, para conferir compatibilidade.
+OUT="$HOME/diagnostico-acer1410.txt"
+{
+  echo "== data";        date
+  echo "== kernel";      uname -a
+  echo "== CPU";         grep -m1 'model name' /proc/cpuinfo
+  echo "flags de interesse (lm=64 bits, est=SpeedStep, vmx=virtualização):"
+  grep -m1 '^flags' /proc/cpuinfo | tr ' ' '\n' | grep -xE 'lm|est|vmx|pae' | tr '\n' ' '; echo
+  echo "== memória";     grep -E 'MemTotal|MemAvailable' /proc/meminfo
+  echo "== PCI";         lspci -nnk
+  echo "== USB";         lsusb
+  echo "== módulos";     lsmod
+  echo "== interfaces de rede"; ls /sys/class/net; iw dev
+  echo "== bateria";     cat /sys/class/power_supply/*/uevent
+  echo "== ASPM";        cat /sys/module/pcie_aspm/parameters/policy
+  echo "== frequência de CPU"; cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver
+  echo "== avisos do kernel (firmware/erros)"
+  sudo dmesg | grep -iE 'firmware|error|fail|unable|taint' | tail -n 80
+} > "$OUT" 2>&1
+yad --title="Diagnóstico" --center --button="OK:0" \
+    --text="Arquivo criado:\n$OUT\n\nEnvie-o a quem estiver ajudando com o sistema."

@@ -1,0 +1,5 @@
+if [ ! -f "$HOME/.boasvindas-ok" ]; then
+  ( yad --title="Bem-vindo ao TC-Acer1410" --center --width=460 --button="Entendi:0" \
+      --text="<b>Primeiros passos</b>\n\n1. <b>Wi-Fi:</b> clique no ícone de rede, perto do relógio.\n2. <b>Navegador:</b> menu → Instalar Firefox (precisa de internet; leva alguns minutos, só na primeira vez).\n3. <b>Instalar no disco:</b> menu → TC-Install.\n4. <b>Guardar seus arquivos:</b> use menu → Salvar configurações antes de desligar.\n5. <b>Algo não funciona?</b> menu → Diagnóstico gera um arquivo para enviar a quem for ajudar." ;
+    touch "$HOME/.boasvindas-ok" ) &
+fi

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Ajustes de economia de energia. Cada item é ignorado se o notebook não o suporta.
+# Para desligar um ajuste, comente a linha correspondente.
+
+w() { [ -w "$1" ] && echo "$2" > "$1" 2>/dev/null; }
+
+# Disco: agrupa gravações para reduzir acordadas
+w /proc/sys/vm/laptop_mode 5
+w /proc/sys/vm/dirty_writeback_centisecs 1500
+
+# Vigilante de CPU desnecessário em uso doméstico
+w /proc/sys/kernel/nmi_watchdog 0
+
+# Barramento PCIe: só vale se a BIOS permitir ASPM
+w /sys/module/pcie_aspm/parameters/policy powersave
+
+# SATA: link em baixo consumo
+for h in /sys/class/scsi_host/host*/link_power_management_policy; do
+  w "$h" med_power_with_dipm
+done
+
+# Áudio: desliga o codec quando parado
+w /sys/module/snd_hda_intel/parameters/power_save 1
+w /sys/module/snd_hda_intel/parameters/power_save_controller Y
+
+# Wi-Fi: modo de economia
+for d in /sys/class/net/*/wireless; do
+  [ -d "$d" ] || continue
+  n=${d%/wireless}; n=${n##*/}
+  iw dev "$n" set power_save on 2>/dev/null
+done
+
+exit 0

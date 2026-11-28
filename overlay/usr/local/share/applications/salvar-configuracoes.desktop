@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Salvar configurações
+Comment=Grava arquivos pessoais e configurações no disco
+Exec=salvar-configuracoes
+Terminal=false
+Categories=System;
+Icon=document-save

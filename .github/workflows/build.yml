@@ -1,0 +1,35 @@
+name: Gerar ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar ferramentas
+        run: sudo apt-get update && sudo apt-get install -y curl cpio xorriso isolinux
+
+      - name: Verificar extensões no repositório do Tiny Core
+        run: sh build.sh check
+
+      - name: Gerar ISO
+        run: sh build.sh
+
+      - name: Publicar download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="iso-${{ github.run_number }}"
+          md5sum TC-Acer1410.iso > TC-Acer1410.iso.md5.txt
+          gh release create "$TAG" TC-Acer1410.iso TC-Acer1410.iso.md5.txt \
+            --title "TC-Acer1410 (build ${{ github.run_number }})" \
+            --notes "ISO gerada automaticamente. Veja o README para gravar no pendrive e instalar."

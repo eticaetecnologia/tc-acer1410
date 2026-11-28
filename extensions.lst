@@ -1,0 +1,47 @@
+# Extensões carregadas na inicialização. As dependências são resolvidas pelo build.
+# KERNEL é trocado pela versão do kernel da ISO (ex.: 6.18.35-tinycore64).
+# Rode "sh build.sh check" para confirmar que cada nome existe no repositório.
+
+# --- Vídeo e interface (Intel GMA 4500MHD) ---
+Xorg-7.7
+xf86-video-intel
+Xprogs
+jwm
+wbar
+aterm
+
+# --- Instalador oficial (ícone/menu "TC-Install") ---
+tc-install-GUI
+
+# --- Rede e Wi-Fi (ícone na bandeja via wifi-manager) ---
+wifi
+wifi-manager
+yad
+iw
+wireless-KERNEL
+firmware-iwlwifi
+firmware-atheros
+firmware-ralinkwifi
+firmware-rtlwifi
+
+# --- Áudio ---
+alsa-modules-KERNEL
+alsa
+alsa-config
+
+# --- Teclado ABNT2 ---
+kmaps
+setxkbmap
+
+# --- Aplicativos ---
+pcmanfm
+gpicview
+abiword
+gnumeric
+firefox_getLatest
+dejavu-fonts-ttf
+
+# --- Energia e diagnóstico ---
+powertop
+pci-utils
+usbutils
