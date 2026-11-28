@@ -31,7 +31,6 @@ alsa-config
 
 # --- Teclado ABNT2 ---
 kmaps
-setxkbmap
 
 # --- Aplicativos ---
 pcmanfm
@@ -43,5 +42,5 @@ dejavu-fonts-ttf
 
 # --- Energia e diagnóstico ---
 powertop
-pci-utils
+pciutils
 usbutils
