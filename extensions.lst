@@ -21,6 +21,7 @@ iw
 wireless-KERNEL
 firmware-iwlwifi
 firmware-atheros
+firmware-broadcom_bcm43xx
 firmware-ralinkwifi
 firmware-rtlwifi
 
